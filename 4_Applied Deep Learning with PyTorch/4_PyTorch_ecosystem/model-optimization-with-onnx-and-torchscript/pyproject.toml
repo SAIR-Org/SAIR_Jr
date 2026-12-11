@@ -1,0 +1,31 @@
+[project]
+name = "model-optimization-hub"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.10, <3.11"
+dependencies = [
+    "matplotlib==3.10.0",
+    "netron>=9.3.6",
+    "onnx==1.18.0",
+    "onnx-simplifier==0.4.36",
+    "onnxruntime==1.22.0",
+    "opencv-python-headless==4.11.0.86",
+    "pandas",
+    "torch==2.6.0",
+    "torchaudio==2.6.0",
+    "torchvision==0.21.0",
+    "transformers==4.53.2",
+]
+
+[project.scripts]
+model-optimization-hub = "model_optimization_hub:main"
+
+[build-system]
+requires = ["uv_build>=0.12.9,<0.13.0"]
+build-backend = "uv_build"
+
+[[tool.uv.index]]
+url = "https://download.pytorch.org/whl/cu118"
+[tool.uv]
+package = false
