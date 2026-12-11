@@ -4,7 +4,7 @@
 
 ### **From Eager PyTorch Research Models to Edge-Ready Production Graphs**
 
-*Part of the [Sudanese Artificial Intelligence Research (SAIR)](https://github.com/silvaxxx1/SAIR) Initiative — Module 4: Applied Deep Learning with PyTorch*
+*Part of the [ (SAIR_Jr)](https://github.com/SAIR-Org/SAIR_Jr) Initiative — Module 4: Applied Deep Learning with PyTorch*
 
 <br/>
 
@@ -21,7 +21,7 @@
 
 <br/>
 
-**Author:** [Abdelhadi Osama](https://github.com/abdelhadi-osama) *(SAIR Student & Curriculum Contributor)*  
+**Author:** [Abdelhadi Osama](https://github.com/abdelhadi-osama) *(SAIR Student )*  V
 **Parent Track:** `4_Applied Deep Learning with PyTorch / 4_PyTorch_ecosystem`
 
 </div>
@@ -32,26 +32,9 @@
 
 Training a deep learning model in PyTorch is only half the engineering battle. Real-world deployment runs straight into **framework lock-in**, **hardware fragmentation**, **Python GIL bottlenecks**, and **strict memory/latency budgets on edge devices**.
 
-Created by **[Abdelhadi Osama](https://github.com/abdelhadi-osama)** as an educational contribution to the **SAIR (Sudanese Artificial Intelligence Research)** ecosystem, this repository follows the core SAIR engineering ethos — *depth-first, bottom-up mastery*. Instead of treating export and optimization APIs as black boxes, these notebooks unpack **what happens under the hood** when you compile, simplify, quantize, and trace neural networks for production.
 
-<div align="center">
-<table>
-<tr>
-<td width="33%" align="center" valign="top">
-<h3>🔓 Interoperability</h3>
-<p>Break free from framework and Python runtime lock-in with <strong>ONNX</strong> and <strong>TorchScript</strong> intermediate representations.</p>
-</td>
-<td width="33%" align="center" valign="top">
-<h3>⚙️ Graph Optimization</h3>
-<p>Understand algebraic rewrites — constant folding, operator fusion, and dead-node elimination — visually with <strong>Netron</strong>.</p>
-</td>
-<td width="34%" align="center" valign="top">
-<h3>🪶 Edge Compression</h3>
-<p>Shrink transformer footprint and accelerate CPU inference via <strong>Static &amp; Dynamic INT8 Quantization</strong>.</p>
-</td>
-</tr>
-</table>
-</div>
+
+
 
 ---
 
@@ -82,10 +65,6 @@ flowchart LR
 | :---: | :--- | :--- | :--- |
 | **05** | [`1_torchScript.ipynb`](torchscript-export/1_torchScript.ipynb) | Escaping the Python GIL, transitioning from eager mode to TorchScript IR, and decoupling models from Python for C++ / cross-language runtimes. | Trace a handwritten-digit **ConvNet** (`torch.jit.trace`), inspect `.graph` and `.code`, serialize to `.pt`, and reload for inference. |
 
-### 💡 Study Tips Before You Start
-1. **Read Theory Cells First:** Every notebook opens with custom diagrams (`img/`) explaining the *why* and the math before writing any code.
-2. **Keep Netron Handy:** When studying [`1_intro.ipynb`](onnx-ecosystem/1_intro.ipynb) and [`3_graph_optimization.ipynb`](onnx-ecosystem/3_graph_optimization.ipynb), open the exported `.onnx` files in [Netron](https://netron.app/) (or the installed `netron` Python package) to visually compare graphs *before* and *after* optimization.
-3. **Run Cells Top-to-Bottom:** Later cells benchmark artifacts exported by earlier cells in the same notebook.
 
 ---
 
@@ -121,39 +100,8 @@ cd "4_Applied Deep Learning with PyTorch/4_PyTorch_ecosystem/model-optimization-
 uv sync
 ```
 
-### 3. Open & Execute the Notebooks
 
-Choose whichever workflow you prefer:
 
-#### 🖥️ Option A: VS Code / Cursor *(Recommended)*
-1. Add the Jupyter kernel bridge once into the synced environment:
-   ```bash
-   uv pip install ipykernel
-   ```
-2. Open this folder in **VS Code** or **Cursor**.
-3. Open [`onnx-ecosystem/1_intro.ipynb`](onnx-ecosystem/1_intro.ipynb), click **Select Kernel** (top-right), and choose **`.venv (Python 3.10)`**.
-4. Run cells interactively with `Shift + Enter`.
-
-#### 🌐 Option B: Jupyter Lab / Notebook in Your Browser
-Launch Jupyter directly against the synced environment without permanently modifying `pyproject.toml`:
-
-```bash
-# Launch Jupyter Lab
-uv run --with jupyter jupyter lab
-
-# Or classic Jupyter Notebook
-uv run --with jupyter jupyter notebook
-```
-
-#### 🔍 Bonus: Launch Netron Graph Visualizer Locally
-Inspect any generated `.onnx` or `.pt` model graph interactively in your browser:
-
-```bash
-uv run netron path/to/your_model.onnx
-```
-
-> [!TIP]
-> **Running on Google Colab?** You can open any `.ipynb` on Colab as well. Just make sure to upload the sibling asset files (`Photo_of_a_kitten.jpg`, `imagenet.json`, or `img/digit_image.jpg`) to the notebook's working directory so the inference cells find their sample inputs.
 
 ---
 
@@ -162,10 +110,10 @@ uv run netron path/to/your_model.onnx
 ```text
 model-optimization-with-onnx-and-torchscript/
 ├── onnx-ecosystem/
-│   ├── 1_intro.ipynb                  # ONNX internals, Netron & ONNX Runtime on ResNet-18
-│   ├── 2_converting_to_onnx.ipynb     # Eager vs. Graph execution & torch.onnx.export
-│   ├── 3_graph_optimization.ipynb     # 5 graph optimization passes, onnxsim & ORT on GPT-2
-│   ├── 4_Quantization.ipynb           # Static & Dynamic INT8 quantization theory + BERT demo
+│   ├── 1_intro.ipynb                  # ONNX internals, Netron & 
+│   ├── 2_converting_to_onnx.ipynb     # Eager vs. Graph 
+│   ├── 3_graph_optimization.ipynb     # 5 graph optimization 
+│   ├── 4_Quantization.ipynb           # Static & Dynamic INT8 
 │   ├── Photo_of_a_kitten.jpg          # Sample input image for ResNet-18 inference
 │   ├── imagenet.json                  # ImageNet class index mapping
 │   └── img/                           # Architectural & optimization diagrams used in notebooks
@@ -176,24 +124,11 @@ model-optimization-with-onnx-and-torchscript/
 │       └── digit_image.jpg            # Sample handwritten digit for traced ConvNet inference
 │
 ├── .python-version                    # Pins Python 3.10 for uv
-├── pyproject.toml                     # Project dependencies & CUDA 11.8 wheel index
-├── uv.lock                            # Exact reproducible dependency lockfile
+├── pyproject.toml                     # Project dependencies & 
+├── uv.lock                            # Exact reproducible 
 └── README.md
 ```
 
----
-
-## 🛠️ Locked Tech Stack
-
-| Package | Version | Role in This Material |
-| :--- | :---: | :--- |
-| **PyTorch / TorchVision** | `2.6.0` / `0.21.0` | Source model authoring, `torch.onnx.export`, and `torch.jit.trace` |
-| **ONNX** | `1.18.0` | Open standard graph representation & protobuf inspection |
-| **ONNX Runtime** | `1.22.0` | Cross-platform graph execution engine, runtime passes & INT8 quantization |
-| **ONNX Simplifier** | `0.4.36` | Offline constant folding and redundant-subgraph simplification (`onnxsim`) |
-| **HuggingFace Transformers** | `4.53.2` | Pretrained **GPT-2** and **BERT** architectures for real-world benchmarks |
-| **Netron** | `>=9.3.6` | Interactive visual inspection of neural network computational graphs |
-| **OpenCV / Matplotlib / Pandas** | Locked | Image preprocessing, metric comparison tables, and visualization |
 
 ---
 
@@ -205,7 +140,7 @@ model-optimization-with-onnx-and-torchscript/
 <tr>
 <td align="center" width="100%">
 <h3>Created by <strong><a href="https://github.com/abdelhadi-osama">Abdelhadi Osama</a></strong></h3>
-<p><em>Student &amp; Curriculum Contributor at <strong>SAIR (Sudanese Artificial Intelligence Research)</strong></em></p>
+<p><em>Student   at <strong>SAIR </strong></em></p>
 <p>
 <a href="https://github.com/abdelhadi-osama">
 <img src="https://img.shields.io/badge/GitHub-@abdelhadi--osama-181717?style=for-the-badge&logo=github&logoColor=white" alt="Abdelhadi Osama GitHub"/>
